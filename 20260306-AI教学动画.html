@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="generation-source" content="AI生成">
+  <link rel="icon" type="image/png" href="https://metis-online.fbcontent.cn/metis-lectio/uxPOvzX0E3VvOxDn9ynBJE.png">
+  <title>飞象老师</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .iframe-container {
+      box-sizing: border-box;
+      padding: 56px 20px 20px 20px;
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    .iframe-container.mobile {
+      padding: 0.48rem 0 0 0;
+
+      .watermark-overlay {
+        height: 0.48rem;
+      }
+
+      .content-iframe {
+        border: transparent;
+        border-radius: 0;
+      }
+
+      .watermark-logo {
+        width: 0.74rem;
+        height: 0.17rem;
+        margin-right: 0.07rem;
+
+        svg {
+          width: 100%;
+          height: 100%;
+        }
+      }
+
+      .watermark-text {
+        padding-left: 0.08rem;
+
+        .watermark-title {
+          font-size: 0.12rem;
+        }
+      }
+
+      .watermark-content {
+        padding: 0;
+        padding-left: 0.16rem;
+      }
+    }
+
+    .content-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      border: 0.5px solid #C9DACC;
+      border-radius: 16px;
+    }
+
+    .watermark-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 56px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+
+    .watermark-content {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+    }
+
+    .left-watermark-content {
+      display: flex;
+      align-items: center;
+    }
+
+    .watermark-logo {
+      width: 74px;
+      height: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 14px;
+
+      svg {
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    .watermark-text {
+      display: flex;
+      flex-direction: column;
+      padding-left: 14px;
+      border-left: 1px solid #C9DACC;
+    }
+
+    .watermark-title {
+      color: #617971;
+      font-family: "PingFang SC";
+      font-size: 15px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 17px;
+    }
+
+    .jump-button {
+      width: 90px;
+      height: 44px;
+      background: #02543B;
+      border-radius: 120px;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 14px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: all 0.3s ease;
+      margin-left: 16px;
+    }
+
+    .ai-badge {
+      position: fixed;
+      right: 37px;
+      bottom: 37px;
+      z-index: 1001;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 24px;
+
+      svg {
+        width: 100%;
+        height: 100%;
+      }
+    }
+  </style>
+  <!-- 后端传值 -->
+  <script>
+    window.__SERVER_DATA__ = {
+      watermarkChatId: "93C9D8B2A47EAFCE8E99347C88E941F6",
+      watermarkEnv: "online",
+      watermarkUrl: "https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/document/MYj6YtgzhomiBvPT2b89LD.html",  // 在线访问地址，后端生成时填入
+    }
+  </script>
+
+  <!-- 自动重定向到在线地址（解决 file:// 协议的 CORS 问题） -->
+  <script>
+      (function () {
+        // 检测是否为本地文件协议
+        if (window.location.protocol === 'file:') {
+
+          const watermarkUrl = window.__SERVER_DATA__.watermarkUrl
+
+          // 检查是否有有效的在线地址
+          if (watermarkUrl && watermarkUrl.startsWith('http')) {
+            // 直接跳转到在线地址
+            window.location.replace(watermarkUrl)
+            // 阻止后续脚本执行
+            throw new Error('Redirecting to online version...')
+          }
+          // 阻止后续脚本执行
+          throw new Error('Local file protocol detected without online URL')
+        }
+      })()
+  </script>
+
+  <!-- 引入 Frog 埋点 SDK（本地构建版本） -->
+  <script src="https://www.feixianglaoshi.com/frog-sdk.js"></script>
+
+  <!--  埋点初始化 -->
+  <script src='https://www.feixianglaoshi.com/init-frog.js'></script>
+</head>
+
+<body>
+
+  <!-- 主要内容容器 -->
+  <div class="iframe-container">
+
+    <!-- 水印覆盖层 -->
+    <div class="watermark-overlay">
+
+      <div class="watermark-content">
+        <div class="left-watermark-content">
+          <div class="watermark-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="73.9998" height="17" viewBox="0 0 73.9998 17">
+              <defs>
+                <clipPath id="clipPath3233314457">
+                  <path d="M0 0L73.9998 0L73.9998 17L0 17L0 0Z" fill-rule="nonzero" transform="matrix(1 0 0 1 0 0)" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#clipPath3233314457)">
+                <path
+                  d="M13.0815 15.1494L7.72278 15.1494C7.61728 15.1508 7.52891 15.1122 7.4577 15.0334C7.38658 14.9547 7.3564 14.8623 7.36715 14.7562C7.70783 11.2147 8.37138 4.12248 8.76882 0.605133C8.79315 0.442888 8.75158 0.300333 8.64412 0.177468C8.53667 0.0546026 8.4019 -0.00446715 8.23982 0.00025843L0.107625 0.00025843C0.0779519 0.00025843 0.0525841 0.010891 0.0315213 0.0321561C0.0105071 0.0534212 0 0.0790797 0 0.109131L0 1.48221C0 1.51226 0.0105071 1.53792 0.0315213 1.55918C0.0525355 1.58042 0.0779033 1.59106 0.107625 1.59108L6.25537 1.59108C5.83698 5.61654 5.19138 12.1552 4.87164 15.5516C4.84173 15.8701 4.93305 16.1477 5.14563 16.3845C5.3582 16.6213 5.62253 16.7398 5.93862 16.7402L13.0815 16.7402C13.1112 16.7402 13.1365 16.7295 13.1575 16.7083C13.1786 16.687 13.1891 16.6614 13.1892 16.6313L13.1892 15.2552C13.1884 15.2257 13.1775 15.2007 13.1566 15.1801C13.1357 15.1596 13.1107 15.1493 13.0815 15.1494Z"
+                  fill-rule="nonzero" transform="matrix(1 0 0 1 0 0.259814)" fill="rgb(0, 71, 55)" />
+                <path
+                  d="M1.96737 5.51948L3.85622 5.51948C3.89329 5.51951 3.92257 5.50417 3.94407 5.47348C3.96557 5.44279 3.97017 5.40973 3.95786 5.37432L2.16466 0.12401C2.15299 0.0871402 2.13173 0.0572731 2.10089 0.0344082C2.07005 0.0115678 2.03552 9.84496e-05 1.99728 0L0.108427 0C0.0712629 -2.46124e-05 0.0419308 0.0153089 0.0204303 0.0460006C-0.00107016 0.0766677 -0.00561833 0.109722 0.00678578 0.145164L1.79998 5.3985C1.8121 5.4347 1.83357 5.46393 1.86441 5.48618C1.89515 5.50843 1.92947 5.51953 1.96737 5.51948Z"
+                  fill-rule="nonzero" transform="matrix(1 0 0 1 8.98925 7.5912)" fill="rgb(0, 71, 55)" />
+                <path
+                  d="M4.17837 0L2.30447 0C2.26881 -2.46124e-05 2.23605 0.00984496 2.20619 0.0296087C2.17637 0.0493725 2.15433 0.0757939 2.14008 0.108873L0.00919366 4.90855C-0.00569131 4.94434 -0.00255379 4.97845 0.0186062 5.01089C0.0397662 5.04328 0.0695118 5.05957 0.107843 5.05977L1.98174 5.05977C2.01691 5.05967 2.04936 5.05006 2.07908 5.03094C2.10875 5.01181 2.1311 4.98614 2.14614 4.95393L4.27702 0.154246C4.29166 0.118213 4.28852 0.0838299 4.26761 0.0510954C4.24669 0.0183855 4.21695 0.00135368 4.17837 0Z"
+                  fill-rule="nonzero" transform="matrix(1 0 0 1 8.9987 1.62391)" fill="rgb(0, 71, 55)" />
+                <path
+                  d="M2.15291 2.70987L4.09554 0.17241C4.10838 0.156387 4.11595 0.13815 4.11823 0.117697C4.12052 0.0972191 4.11716 0.0777261 4.10816 0.0592175C4.09916 0.0407336 4.08598 0.0261507 4.06862 0.0154689C4.05115 0.00473789 4.03223 -0.000406105 4.01185 3.69186e-05L1.83311 3.69186e-05C1.80562 -0.000307655 1.77948 0.00564855 1.75467 0.0179055C1.72996 0.0301625 1.70928 0.0473912 1.69265 0.0695916L0.0369204 2.229C0.019652 2.25238 0.00839101 2.27843 0.00313751 2.30716C-0.00211599 2.33586 -0.000826939 2.36425 0.00700467 2.39233L0.126522 2.79456C0.456228 3.79574 0.824362 4.78224 1.23092 5.75407C1.63749 6.72589 2.08126 7.68003 2.56225 8.61648C2.57743 8.6468 2.59924 8.67095 2.6277 8.68891C2.65615 8.70683 2.68714 8.71595 2.72066 8.71627L4.60652 8.71627C4.64728 8.71657 4.67822 8.69903 4.69933 8.66366C4.72044 8.62827 4.72139 8.59237 4.70217 8.55597C4.19915 7.61853 3.73485 6.66182 3.30927 5.68584C2.88368 4.70983 2.49823 3.71784 2.15291 2.70987Z"
+                  fill-rule="nonzero" transform="matrix(1 0 0 1 26.2846 8.28681)" fill="rgb(0, 71, 55)" />
+                <path
+                  d="M13.189 7.52767L14.2111 7.52767C14.2604 7.52855 14.3027 7.51151 14.3378 7.47654C14.3729 7.44156 14.3905 7.39913 14.3905 7.34924L14.3905 4.62731C14.3906 4.27823 14.2686 3.98026 14.0247 3.73339C13.7807 3.48653 13.4862 3.3631 13.1412 3.3631L12.0504 3.3631C12.403 2.57677 12.6331 1.9719 12.6481 1.93561L12.9679 1.07972C12.9898 1.02053 12.983 0.964942 12.9475 0.91296C12.912 0.860979 12.863 0.834902 12.8005 0.83473L3.00962 0.83473L3.37124 0.160301C3.3905 0.123899 3.3896 0.0880017 3.36854 0.052609C3.34738 0.0172656 3.31639 -0.000270736 3.27558 0L1.73644 0C1.70326 4.92248e-05 1.67242 0.00876202 1.64392 0.0261384C1.61551 0.0434901 1.59355 0.0670319 1.57803 0.0967637L0.400509 2.29852C0.381198 2.33492 0.382097 2.3708 0.403209 2.40617C0.42432 2.44154 0.455306 2.45909 0.496167 2.45882L10.6936 2.45882C10.5711 2.73707 10.4306 3.04553 10.2752 3.36613L0.567966 3.36613C0.518446 3.36613 0.476175 3.38385 0.441151 3.41929C0.406127 3.45473 0.388616 3.4975 0.388616 3.54758L0.388616 7.35829C0.388518 7.40815 0.406054 7.45057 0.441224 7.48554C0.476394 7.52052 0.518641 7.53757 0.567966 7.53671L5.54394 7.53671C3.40407 8.58616 1.4016 9.39368 0.116526 9.88363C0.0812109 9.89552 0.0527786 9.91681 0.0312293 9.9475C0.00977741 9.97819 -0.00063237 10.0124 0 10.05L0 11.5047C-9.72877e-05 11.5423 0.0150309 11.572 0.0453847 11.5937C0.0756898 11.6155 0.108378 11.6201 0.143451 11.6075C1.2609 11.1956 2.36645 10.7532 3.46011 10.2806C4.55377 9.80796 5.63393 9.30566 6.70059 8.77371C6.7524 9.03381 6.80022 9.29996 6.84404 9.57215C5.75267 10.139 4.64588 10.6731 3.52366 11.1746C2.40145 11.676 1.26574 12.1439 0.116526 12.5784C0.0818433 12.591 0.0538487 12.6126 0.0325427 12.643C0.0112367 12.6735 0.000389151 12.7074 0 12.7447L0 14.1995C-9.72877e-05 14.2371 0.0150309 14.2667 0.0453847 14.2885C0.0756898 14.3102 0.108378 14.3148 0.143451 14.3023C1.32705 13.8667 2.49716 13.3967 3.65376 12.8922C4.81037 12.3877 5.9515 11.8496 7.07717 11.2779C7.11008 11.5803 7.13992 11.8586 7.16984 12.155C6.02452 12.742 4.86361 13.2956 3.68711 13.8157C2.51061 14.3358 1.32041 14.8216 0.116526 15.2731C0.0812595 15.286 0.0529245 15.3079 0.0315212 15.339C0.0101179 15.3701 -0.000389151 15.4046 0 15.4425L0 16.8972C0.000875589 16.9342 0.016393 16.9632 0.0465522 16.9841C0.0766627 17.005 0.108962 17.0094 0.143451 16.997C1.36645 16.5511 2.57615 16.0708 3.77255 15.5563C4.96899 15.0417 6.15024 14.4937 7.31628 13.9122C7.37304 14.88 7.40296 15.8841 7.40595 16.8972C7.406 16.9267 7.41617 16.952 7.43645 16.9732C7.45679 16.9943 7.4815 17.0053 7.51059 17.0061L9.52794 17.0061C9.55825 17.0061 9.58396 16.9951 9.60507 16.9731C9.62623 16.9512 9.63639 16.9249 9.63557 16.8942C9.63557 13.3738 9.30978 10.0622 8.73896 7.53682L13.189 7.52767ZM11.9935 5.95501L8.51474 5.95501L8.51474 4.92974L11.6349 4.92974C11.7339 4.92979 11.8185 4.96525 11.8885 5.0361C11.9585 5.10696 11.9935 5.19248 11.9935 5.29265L11.9935 5.95501ZM2.80634 4.92974L6.28513 4.92974L6.28513 5.95501L2.80634 5.95501L2.80634 4.92974Z"
+                  fill-rule="nonzero" transform="matrix(1 0 0 1 16.1179 0.00594889)" fill="rgb(0, 71, 55)" />
+                <rect width="1.811142" height="11.392814" rx="0.36000001" ry="0.36000001"
+                  transform="matrix(1 0 0 1 49.4145 1.6935)" fill="rgb(0, 71, 55)" />
+                <path
+                  d="M2.74058 0.000775291L0.947383 0.000775291C0.917613 0.000775291 0.892221 0.0114079 0.871207 0.032673C0.850193 0.0539381 0.83971 0.0795966 0.839759 0.109648L0.839759 9.58197C0.839759 12.5459 0.654427 13.9371 0.00291862 16.8193C-0.0045725 16.8536 0.00233489 16.8845 0.0236408 16.9122C0.044898 16.9399 0.0728681 16.9543 0.107551 16.9554L1.90075 16.9554C1.94287 16.9548 1.98018 16.9409 2.01268 16.9137C2.04512 16.8865 2.0656 16.852 2.07411 16.8102C2.35985 15.6279 2.5685 14.4319 2.70008 13.222C2.83162 12.0122 2.88495 10.7989 2.8601 9.58197L2.8601 0.109648C2.86024 0.0770615 2.84833 0.0498771 2.82434 0.0280951C2.80046 0.00628847 2.77254 -0.00281812 2.74058 0.000775291Z"
+                  fill-rule="nonzero" transform="matrix(1 0 0 1 51.2917 0.0475911)" fill="rgb(0, 71, 55)" />
+                <path
+                  d="M9.10058 1.62409C9.13025 1.62409 9.15559 1.61345 9.17661 1.59219C9.19762 1.57092 9.20815 1.54527 9.2082 1.51521L9.2082 0.105846C9.20742 0.0763846 9.19655 0.0513784 9.17558 0.0308271C9.15472 0.0102757 9.12971 0 9.10058 0L0.107624 0C0.0784868 0 0.0534839 0.0102757 0.0326157 0.0308271C0.0116988 0.0513784 0.000826945 0.0763846 0 0.105846L0 1.51521C-4.86438e-05 1.54527 0.0104341 1.57092 0.0314482 1.59219C0.0524623 1.61345 0.0778544 1.62409 0.107624 1.62409L3.48783 1.62409L3.48783 3.19372L0.17935 3.19372C0.129928 3.19372 0.0877291 3.21144 0.0527542 3.24688C0.017682 3.28232 9.72876e-05 3.32509 0 3.37517L0 14.3688C-4.86438e-05 14.3988 0.0104341 14.4245 0.0314482 14.4457C0.0524623 14.467 0.0778544 14.4776 0.107624 14.4776L1.9576 14.4776C1.98737 14.4777 2.01276 14.467 2.03377 14.4458C2.05479 14.4245 2.06527 14.3988 2.06522 14.3688L2.06522 4.81781L3.48783 4.81781L3.48783 16.3558C3.48783 16.3858 3.49832 16.4115 3.51928 16.4327C3.54034 16.454 3.56574 16.4646 3.59546 16.4647L5.60384 16.4647C5.63351 16.4646 5.65888 16.454 5.67994 16.4327C5.70091 16.4115 5.71142 16.3858 5.71146 16.3558L5.71146 4.81781L6.79931 4.81781C6.89806 4.81778 6.98221 4.85326 7.05177 4.92424C7.12133 4.99522 7.15572 5.08072 7.15494 5.18072L7.15494 11.5319C7.16088 11.9656 7.13884 12.3979 7.08884 12.8287C7.03878 13.2595 6.9612 13.6851 6.85608 14.1056L6.8023 14.3597C6.79578 14.394 6.80347 14.4247 6.82536 14.4518C6.84725 14.4788 6.87544 14.4925 6.90993 14.4927L8.73604 14.4927C8.77821 14.4921 8.81555 14.4783 8.84804 14.4511C8.88044 14.4239 8.90089 14.3894 8.9094 14.3476C9.02046 13.8869 9.10277 13.4209 9.15632 12.9498C9.20978 12.4787 9.23408 12.006 9.22921 11.5319L9.22921 4.47299C9.22917 4.12388 9.10719 3.8259 8.86329 3.57904C8.61934 3.3322 8.3249 3.20878 7.97997 3.20878L5.74145 3.20878L5.74145 1.63915L9.10058 1.62409Z"
+                  fill-rule="nonzero" transform="matrix(1 0 0 1 55.2101 0.538306)" fill="rgb(0, 71, 55)" />
+                <path
+                  d="M14.8299 5.3017L11.5423 5.3017C12.1087 4.75183 12.6296 4.16096 13.1052 3.52909C13.5808 2.89724 14.0052 2.23199 14.3786 1.53334C14.3963 1.49733 14.3947 1.46219 14.3739 1.4279C14.3531 1.39362 14.3227 1.37634 14.2829 1.37607L12.412 1.37607C12.3823 1.37609 12.3544 1.38337 12.3284 1.39789C12.3023 1.41238 12.2814 1.43233 12.2655 1.45773C11.7778 2.1788 11.2421 2.86129 10.6584 3.5052C10.0746 4.14911 9.44875 4.74794 8.78077 5.3017L7.07425 5.3017L7.07425 2.94873L10.4545 2.94873C10.4841 2.9487 10.5095 2.93806 10.5305 2.91679C10.5515 2.89555 10.562 2.86991 10.5621 2.83985L10.5621 1.48494C10.562 1.45486 10.5515 1.42921 10.5305 1.40797C10.5095 1.3867 10.4841 1.37607 10.4545 1.37607L7.07425 1.37607L7.07425 0.108873C7.07425 0.0794119 7.06413 0.0541104 7.04389 0.0329683C7.02356 0.0118263 6.9988 0.000836822 6.96962 0L5.03894 0C5.00985 0.00081221 4.98514 0.0117893 4.96481 0.0329314C4.94448 0.0540735 4.93431 0.0793873 4.93431 0.108873L4.93431 1.37607L1.55111 1.37607C1.52207 1.37688 1.49738 1.38786 1.47705 1.409C1.45671 1.43014 1.44652 1.45545 1.44647 1.48494L1.44647 2.83985C1.44652 2.86936 1.45671 2.89469 1.47705 2.91583C1.49738 2.93697 1.52207 2.94794 1.55111 2.94873L4.94029 2.94873L4.94029 5.3017L0.233126 5.3017C0.183606 5.3017 0.141335 5.31941 0.106311 5.35482C0.0712875 5.39027 0.0537758 5.43304 0.0537758 5.48315L0.0537758 6.92578C0.0537758 6.97587 0.0712875 7.01864 0.106311 7.05408C0.141335 7.08949 0.183606 7.10721 0.233126 7.10724L6.5273 7.10724C5.49605 7.86035 4.44374 8.58199 3.37036 9.27215C2.29699 9.9623 1.20442 10.6198 0.0926665 11.2446C0.0640153 11.2602 0.0413716 11.282 0.0247354 11.3102C0.0080992 11.3384 -0.000145931 11.369 0 11.4019L0 13.283C0.000243219 13.3248 0.0182414 13.3561 0.0539947 13.3769C0.0898452 13.3977 0.125647 13.3977 0.1614 13.3768C1.32301 12.7296 2.41886 12.0884 3.44895 11.4533L3.44895 15.7388C3.44904 16.088 3.57107 16.3859 3.81501 16.6328C4.05891 16.8796 4.35331 17.003 4.69819 17.0031L13.709 17.0031C13.7372 17.0022 13.7612 16.9916 13.781 16.971C13.8007 16.9505 13.8106 16.9259 13.8107 16.8972L13.8107 15.2973C13.8106 15.2689 13.8007 15.2447 13.7808 15.2246C13.761 15.2045 13.737 15.1945 13.709 15.1945L6.01916 15.1945C5.92032 15.1945 5.83612 15.159 5.76656 15.088C5.697 15.017 5.66265 14.9316 5.66353 14.8316L5.66353 13.7761C8.7 12.7236 11.6738 11.4322 13.3324 10.6791C13.3638 10.6642 13.3889 10.642 13.4077 10.6125C13.4266 10.5831 13.4364 10.5508 13.4371 10.5158L13.4371 8.81609C13.4374 8.77617 13.421 8.74539 13.3879 8.72376C13.3549 8.70212 13.3205 8.69964 13.2847 8.7163C12.0025 9.32118 8.91226 10.7003 5.66353 11.8617L5.66353 10.047C6.34192 9.59544 7.0079 9.12575 7.66148 8.63796C8.31496 8.15019 8.95504 7.64502 9.58172 7.12245L14.8239 7.12245C14.8733 7.12243 14.9156 7.1047 14.9506 7.06929C14.9856 7.03387 15.0032 6.99111 15.0032 6.941L15.0032 5.49836C15.0076 5.44653 14.9927 5.40119 14.9585 5.36236C14.9242 5.32349 14.8814 5.30327 14.8299 5.3017Z"
+                  fill-rule="nonzero" transform="matrix(1 0 0 1 32.5616 0)" fill="rgb(0, 71, 55)" />
+                <path
+                  d="M1.73039 3.05158L1.09084 1.94162L0.493104 1.94162L0.493104 3.05158L0 3.05158L0 0L1.19547 0C1.46277 0.00167364 1.69079 0.0982896 1.87953 0.289848C2.06827 0.481406 2.16303 0.712431 2.1638 0.982921C2.16264 1.17805 2.10757 1.35612 1.99861 1.51713C1.88965 1.67812 1.74547 1.79443 1.56607 1.86605L2.25049 3.05162L1.73039 3.05158ZM0.504997 0.471783L0.504997 1.491L1.21627 1.491C1.3478 1.48071 1.45837 1.42657 1.54797 1.32859C1.63757 1.23061 1.6824 1.11486 1.68245 0.981334C1.6824 0.847811 1.63757 0.732071 1.54797 0.634114C1.45837 0.536157 1.3478 0.482046 1.21627 0.471783L0.504997 0.471783Z"
+                  fill-rule="nonzero" transform="matrix(1 0 0 1 69.9562 1.56968)" fill="rgb(0, 71, 55)" />
+                <path
+                  d="M3.08135 6.23024C2.23086 6.23105 1.50475 5.92738 0.903026 5.31923C0.3013 4.71109 0.000291864 3.97671 0 3.11612C-0.000291864 2.25552 0.300279 1.52095 0.901712 0.912407C1.50305 0.303865 2.22894 -0.000270736 3.07938 0C3.92982 0.000270736 4.65554 0.304874 5.25654 0.913809C5.85753 1.52274 6.15759 2.25752 6.15671 3.11815C6.15506 3.9768 5.8542 4.70973 5.25413 5.31694C4.65415 5.92411 3.92989 6.22854 3.08135 6.23024ZM3.08135 0.384138C2.33856 0.384138 1.70458 0.649866 1.17942 1.18132C0.654163 1.71283 0.391559 2.35441 0.391608 3.10607C0.391559 3.85769 0.654115 4.49925 1.17927 5.03075C1.70453 5.56223 2.33858 5.82798 3.08142 5.82801C3.82412 5.82798 4.45807 5.56222 4.98328 5.03071C5.50849 4.49923 5.77111 3.85769 5.77116 3.10607C5.77111 2.35441 5.50849 1.71284 4.98328 1.18136C4.45807 0.649854 3.82409 0.384138 3.08135 0.384138Z"
+                  fill-rule="nonzero" transform="matrix(1 0 0 1 67.8432 -0.00304362)" fill="rgb(0, 71, 55)" />
+              </g>
+            </svg>
+          </div>
+          <div class="watermark-text">
+            <div class="watermark-title">feixianglaoshi.com</div>
+          </div>
+        </div>
+        <div class="right-watermark-content">
+          <!-- 跳转按钮 -->
+          <button class="jump-button">
+            立即体验
+          </button>
+        </div>
+
+      </div>
+    </div>
+    <iframe class="content-iframe" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;酒精的奥秘 - 化学交互教学动画&lt;/title&gt;
+    &lt;script src=&quot;https://metis-online.fbcontent.cn/metis-misc/zgLDUdmazTYc0B4K6Cor.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://metis-online.fbcontent.cn/metis-misc/zZZY40t7WJC7UdQCPACm.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://metis-online.fbcontent.cn/metis-misc/cnObWiSohGePYbyhB6LlQ.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://metis-online.fbcontent.cn/metis-misc/blER0Bn7vsa2JER9IEssf8.js&quot;&gt;&lt;/script&gt;
+    &lt;style&gt;
+        :root {
+            --primary: #FF5600;
+            --bg: #F4F3EC;
+            --text: #0C0302;
+            --secondary: #74706E;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            overflow-x: hidden;
+        }
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            transition: all 0.2s ease;
+        }
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+        .step-active {
+            border-left: 4px solid var(--primary);
+            background: rgba(255, 86, 0, 0.05);
+        }
+        #canvas-container {
+            width: 100%;
+            height: 400px;
+            position: relative;
+        }
+        .formula-box {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+        }
+        .warning-tag {
+            background: #FEE2E2;
+            color: #DC2626;
+            border: 1px solid #FCA5A5;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body class=&quot;p-4 md:p-8&quot;&gt;
+    &lt;header class=&quot;max-w-6xl mx-auto mb-8 flex justify-between items-center&quot;&gt;
+        &lt;div&gt;
+            &lt;h1 class=&quot;text-3xl font-bold text-gray-900&quot;&gt;酒精的奥秘&lt;/h1&gt;
+            &lt;p class=&quot;text-secondary mt-2&quot;&gt;微观结构与实验室安全教学&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;flex gap-4&quot;&gt;
+            &lt;button id=&quot;playIntro&quot; class=&quot;p-3 rounded-full bg-white shadow-sm hover:shadow-md transition-all&quot;&gt;
+                🔊 讲解
+            &lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;main class=&quot;max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8&quot;&gt;
+        &lt;!-- 左侧：交互演示区 --&gt;
+        &lt;section class=&quot;lg:col-span-8&quot;&gt;
+            &lt;div class=&quot;card shadow-sm p-6 h-full flex flex-col&quot;&gt;
+                &lt;div id=&quot;canvas-container&quot; class=&quot;rounded-xl overflow-hidden bg-gray-50 border border-gray-100&quot;&gt;
+                    &lt;!-- p5.js Canvas will be here --&gt;
+                &lt;/div&gt;
+                
+                &lt;div class=&quot;mt-6 flex-1&quot;&gt;
+                    &lt;div id=&quot;info-panel&quot; class=&quot;p-4 rounded-xl bg-orange-50 border border-orange-100&quot;&gt;
+                        &lt;h3 id=&quot;info-title&quot; class=&quot;font-bold text-lg text-primary mb-2&quot;&gt;酒精分子结构&lt;/h3&gt;
+                        &lt;p id=&quot;info-desc&quot; class=&quot;text-secondary leading-relaxed&quot;&gt;
+                            酒精的化学名称是乙醇，分子式为 C₂H₅OH。它由碳、氢、氧三种元素组成。
+                        &lt;/p&gt;
+                    &lt;/div&gt;
+                    
+                    &lt;div id=&quot;formula-display&quot; class=&quot;mt-4 text-center hidden&quot;&gt;
+                        &lt;div class=&quot;formula-box text-2xl p-4 bg-white rounded-lg border border-dashed border-primary&quot;&gt;
+                            \[ C_2H_5OH + 3O_2 \xrightarrow{\text{点燃}} 2CO_2 + 3H_2O \]
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;!-- 右侧：控制与步骤 --&gt;
+        &lt;aside class=&quot;lg:col-span-4 space-y-6&quot;&gt;
+            &lt;div class=&quot;card shadow-sm p-6&quot;&gt;
+                &lt;h2 class=&quot;font-bold mb-4 flex items-center&quot;&gt;
+                    &lt;span class=&quot;w-2 h-6 bg-primary mr-2 rounded-full&quot;&gt;&lt;/span&gt;
+                    学习路径
+                &lt;/h2&gt;
+                &lt;div class=&quot;space-y-2&quot;&gt;
+                    &lt;button onclick=&quot;changeStep(0)&quot; id=&quot;step0&quot; class=&quot;w-full text-left p-4 rounded-xl transition-all step-active&quot;&gt;
+                        &lt;div class=&quot;font-bold&quot;&gt;1. 微观结构&lt;/div&gt;
+                        &lt;div class=&quot;text-sm text-secondary&quot;&gt;观察乙醇分子模型&lt;/div&gt;
+                    &lt;/button&gt;
+                    &lt;button onclick=&quot;changeStep(1)&quot; id=&quot;step1&quot; class=&quot;w-full text-left p-4 rounded-xl transition-all&quot;&gt;
+                        &lt;div class=&quot;font-bold&quot;&gt;2. 酒精灯使用&lt;/div&gt;
+                        &lt;div class=&quot;text-sm text-secondary&quot;&gt;点燃与熄灭规范&lt;/div&gt;
+                    &lt;/button&gt;
+                    &lt;button onclick=&quot;changeStep(2)&quot; id=&quot;step2&quot; class=&quot;w-full text-left p-4 rounded-xl transition-all&quot;&gt;
+                        &lt;div class=&quot;font-bold&quot;&gt;3. 燃烧实验&lt;/div&gt;
+                        &lt;div class=&quot;text-sm text-secondary&quot;&gt;观察火焰与产物&lt;/div&gt;
+                    &lt;/button&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;card shadow-sm p-6&quot;&gt;
+                &lt;h2 class=&quot;font-bold mb-4&quot;&gt;交互控制&lt;/h2&gt;
+                &lt;div id=&quot;controls&quot; class=&quot;space-y-4&quot;&gt;
+                    &lt;!-- 动态控制按钮 --&gt;
+                    &lt;button id=&quot;actionBtn&quot; class=&quot;w-full py-3 rounded-xl btn-primary font-bold shadow-lg&quot;&gt;
+                        旋转分子
+                    &lt;/button&gt;
+                &lt;/div&gt;
+                
+                &lt;div id=&quot;safety-tips&quot; class=&quot;mt-6 hidden&quot;&gt;
+                    &lt;div class=&quot;warning-tag p-3 rounded-lg text-sm&quot;&gt;
+                        &lt;strong&gt;⚠️ 安全提醒：&lt;/strong&gt;
+                        &lt;ul class=&quot;list-disc ml-4 mt-1&quot;&gt;
+                            &lt;li&gt;禁止向燃着的灯内添加酒精&lt;/li&gt;
+                            &lt;li&gt;必须用灯帽盖灭，不可用嘴吹&lt;/li&gt;
+                        &lt;/ul&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/aside&gt;
+    &lt;/main&gt;
+
+    &lt;script&gt;
+        // 资源配置
+        const assets = {
+            images: {
+                molecule: 'https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/picture/fpQvTzTbA7Uy3YfVypmxDh.jpg',
+                lamp: 'https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/picture/uPAAnbDDiQQdSKQuVijXCE.jpg',
+                beaker: 'https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/picture/wjbYNbpEHngbmpooFRxQHJ.jpg',
+                flame: 'https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/picture/rqxLva3aTavfuswWiYrL47.jpg'
+            },
+            audio: [
+                'https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/2xtM5pcUq9S66KbAjr6TQT.mp3',
+                'https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/QEuxAvFaE4J7xHi6dCM4QJ.mp3',
+                'https://musk-online.fbcontent.cn/pub-musk-ai-studio/workflow/file/audio/W5BB4vc6J5YLpyf5m6CYn2.mp3'
+            ]
+        };
+
+        let currentStep = 0;
+        let isRotating = true;
+        let isLit = false;
+        let rotationAngle = 0;
+        let imgMolecule, imgLamp, imgFlame, imgBeaker;
+        let audioObjects = assets.audio.map(src =&gt; new Audio(src));
+
+        // p5.js 逻辑
+        function setup() {
+            const container = document.getElementById('canvas-container');
+            const canvas = createCanvas(container.offsetWidth, container.offsetHeight);
+            canvas.parent('canvas-container');
+            
+            // 加载图片
+            imgMolecule = loadImage(assets.images.molecule);
+            imgLamp = loadImage(assets.images.lamp);
+            imgFlame = loadImage(assets.images.flame);
+            imgBeaker = loadImage(assets.images.beaker);
+            
+            imageMode(CENTER);
+        }
+
+        function draw() {
+            background(250);
+            
+            if (currentStep === 0) {
+                drawMolecule();
+            } else if (currentStep === 1) {
+                drawLamp();
+            } else if (currentStep === 2) {
+                drawCombustion();
+            }
+        }
+
+        function drawMolecule() {
+            push();
+            translate(width/2, height/2);
+            if (isRotating) rotationAngle += 0.01;
+            rotate(rotationAngle);
+            image(imgMolecule, 0, 0, 300, 300);
+            pop();
+        }
+
+        function drawLamp() {
+            push();
+            translate(width/2, height/2 + 50);
+            image(imgLamp, 0, 0, 200, 250);
+            if (isLit) {
+                image(imgFlame, 0, -130, 80, 120);
+            }
+            pop();
+        }
+
+        function drawCombustion() {
+            push();
+            translate(width/2 - 80, height/2 + 50);
+            image(imgLamp, 0, 0, 180, 220);
+            image(imgFlame, 0, -110, 70, 100);
+            
+            translate(160, -50);
+            image(imgBeaker, 0, 0, 150, 150);
+            
+            // 模拟水雾效果
+            noStroke();
+            fill(255, 255, 255, 150);
+            for(let i=0; i&lt;5; i++) {
+                ellipse(random(-30, 30), random(-40, -20), 10, 10);
+            }
+            pop();
+        }
+
+        // 交互逻辑
+        function changeStep(step) {
+            currentStep = step;
+            isLit = false;
+            
+            // 更新UI状态
+            document.querySelectorAll('aside button').forEach(btn =&gt; btn.classList.remove('step-active'));
+            document.getElementById(`step${step}`).classList.add('step-active');
+            
+            const title = document.getElementById('info-title');
+            const desc = document.getElementById('info-desc');
+            const actionBtn = document.getElementById('actionBtn');
+            const safety = document.getElementById('safety-tips');
+            const formula = document.getElementById('formula-display');
+
+            if (step === 0) {
+                title.innerText = &quot;酒精分子结构&quot;;
+                desc.innerText = &quot;酒精的化学名称是乙醇，分子式为 C₂H₅OH。它由碳、氢、氧三种元素组成，其中羟基(-OH)是它的官能团。&quot;;
+                actionBtn.innerText = &quot;停止旋转&quot;;
+                safety.classList.add('hidden');
+                formula.classList.add('hidden');
+            } else if (step === 1) {
+                title.innerText = &quot;酒精灯的使用规范&quot;;
+                desc.innerText = &quot;点燃酒精灯要用火柴，熄灭时必须用灯帽盖灭。绝对禁止向燃着的酒精灯里添加酒精，以免失火。&quot;;
+                actionBtn.innerText = &quot;点燃酒精灯&quot;;
+                safety.classList.remove('hidden');
+                formula.classList.add('hidden');
+            } else if (step === 2) {
+                title.innerText = &quot;酒精的燃烧反应&quot;;
+                desc.innerText = &quot;酒精在空气中燃烧发出淡蓝色火焰，生成二氧化碳和水，并放出大量的热。可以用干燥的冷烧杯罩在火焰上方检验水。&quot;;
+                actionBtn.innerText = &quot;重新开始&quot;;
+                safety.classList.add('hidden');
+                formula.classList.remove('hidden');
+                isLit = true;
+            }
+            
+            // 播放对应语音
+            stopAllAudio();
+            audioObjects[step].play();
+        }
+
+        function stopAllAudio() {
+            audioObjects.forEach(a =&gt; {
+                a.pause();
+                a.currentTime = 0;
+            });
+        }
+
+        document.getElementById('actionBtn').addEventListener('click', () =&gt; {
+            if (currentStep === 0) {
+                isRotating = !isRotating;
+                document.getElementById('actionBtn').innerText = isRotating ? &quot;停止旋转&quot; : &quot;开始旋转&quot;;
+            } else if (currentStep === 1) {
+                isLit = !isLit;
+                document.getElementById('actionBtn').innerText = isLit ? &quot;盖灭酒精灯&quot; : &quot;点燃酒精灯&quot;;
+            } else if (currentStep === 2) {
+                changeStep(2);
+            }
+        });
+
+        document.getElementById('playIntro').addEventListener('click', () =&gt; {
+            audioObjects[currentStep].play();
+        });
+
+        window.onresize = () =&gt; {
+            const container = document.getElementById('canvas-container');
+            resizeCanvas(container.offsetWidth, container.offsetHeight);
+        };
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;" frameborder="0">
+    </iframe>
+
+    <!-- AI标识 -->
+    <!-- <div class="ai-badge">
+      <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48" height="24"
+        viewBox="0 0 48 24">
+        <defs>
+          <clipPath id="clipPath8887404842">
+            <path d="M0 0L48 0L48 24L0 24L0 0Z" fill-rule="nonzero" transform="matrix(1 0 0 1 0 0)" />
+          </clipPath>
+        </defs>
+        <g clip-path="url(#clipPath8887404842)">
+          <path
+            d="M6.5 0C2.91015 0 0 2.91015 0 6.5L0 15.5C0 19.0899 2.91015 22 6.5 22L39.5 22C43.0899 22 46 19.0899 46 15.5L46 6.5C46 2.91015 43.0899 0 39.5 0L6.5 0ZM1 6.5C1 3.46243 3.46243 1 6.5 1L39.5 1C42.5376 1 45 3.46243 45 6.5L45 15.5C45 18.5376 42.5376 21 39.5 21L6.5 21C3.46243 21 1 18.5376 1 15.5L1 6.5Z"
+            fill-rule="evenodd" transform="matrix(1 0 0 1 1 1)" fill="rgb(255, 255, 255)" fill-opacity="0.9" />
+          <path
+            d="M6.5 -0.2L39.5 -0.2Q40.863 -0.2 42.108 0.326601Q43.3104 0.835173 44.2376 1.76238Q45.1648 2.68957 45.6734 3.892Q46.2 5.13701 46.2 6.5L46.2 15.5Q46.2 16.863 45.6734 18.108Q45.1648 19.3104 44.2376 20.2376Q43.3104 21.1648 42.108 21.6734Q40.863 22.2 39.5 22.2L6.5 22.2Q5.13704 22.2 3.892 21.6734Q2.68959 21.1648 1.76238 20.2376Q0.835174 19.3104 0.326601 18.108Q-0.2 16.863 -0.2 15.5L-0.2 6.5Q-0.2 5.13702 0.326601 3.892Q0.835176 2.68959 1.76238 1.76238Q2.68959 0.835174 3.892 0.326601Q5.13702 -0.2 6.5 -0.2ZM0 6.5C0 2.91015 2.91015 0 6.5 0L39.5 0C43.0899 0 46 2.91015 46 6.5L46 15.5C46 19.0899 43.0899 22 39.5 22L6.5 22C2.91015 22 0 19.0899 0 15.5L0 6.5ZM6.5 1C3.46243 1 1 3.46243 1 6.5L1 15.5C1 18.5376 3.46243 21 6.5 21L39.5 21C42.5376 21 45 18.5376 45 15.5L45 6.5C45 3.46243 42.5376 1 39.5 1L6.5 1ZM1.2 15.5L1.2 6.5Q1.2 5.42159 1.61642 4.43706Q2.0187 3.48597 2.75233 2.75233Q3.48597 2.01869 4.43706 1.61642Q5.42158 1.2 6.5 1.2L39.5 1.2Q40.5784 1.2 41.5629 1.61642Q42.514 2.01869 43.2477 2.75233Q43.9813 3.48596 44.3836 4.43706Q44.8 5.42157 44.8 6.5L44.8 15.5Q44.8 16.5784 44.3836 17.5629Q43.9813 18.514 43.2477 19.2477Q42.514 19.9813 41.5629 20.3836Q40.5784 20.8 39.5 20.8L6.5 20.8Q5.42159 20.8 4.43706 20.3836Q3.48598 19.9813 2.75233 19.2477Q2.01869 18.514 1.61642 17.5629Q1.2 16.5784 1.2 15.5Z"
+            fill-rule="evenodd" transform="matrix(1 0 0 1 1 1)" fill="rgb(135, 144, 141)" />
+          <path d="M0 0L0 9.65041L1.45828 9.65041L1.45828 0L0 0Z" fill-rule="nonzero"
+            transform="matrix(1 0 0 1 15.1442 7.25586)" fill="rgb(255, 255, 255)" fill-opacity="0.9" />
+          <path
+            d="M-0.2 9.85041L-0.2 -0.2L1.65828 -0.2L1.65828 9.85041L-0.2 9.85041ZM0 9.65041L0 0L1.45828 0L1.45828 9.65041L0 9.65041Z"
+            fill-rule="evenodd" transform="matrix(1 0 0 1 15.1442 7.25586)" fill="rgb(135, 144, 141)" />
+          <path
+            d="M3.715 0L0 9.65041L1.56716 9.65041L2.47446 7.16275L6.62167 7.16275L7.52567 9.65041L9.10933 9.65041L5.39103 0L3.715 0ZM2.91987 5.94861L4.52662 1.58366L4.58271 1.58366L6.17626 5.94861L2.91987 5.94861Z"
+            fill-rule="nonzero" transform="matrix(1 0 0 1 5.0625 7.25586)" fill="rgb(255, 255, 255)"
+            fill-opacity="0.9" />
+          <path
+            d="M3.57768 -0.2L5.5283 -0.2L9.40072 9.85041L7.38555 9.85041L6.48155 7.36275L2.61441 7.36275L1.7071 9.85041L-0.291299 9.85041L3.57768 -0.2ZM0 9.65041L3.715 0L5.39103 0L9.10933 9.65041L7.52567 9.65041L6.62167 7.16275L2.47446 7.16275L1.56716 9.65041L0 9.65041ZM4.52662 1.58366L2.91987 5.94861L6.17626 5.94861L4.58271 1.58366L4.52662 1.58366ZM3.20661 5.74861L5.89033 5.74861L4.554 2.08823L3.20661 5.74861Z"
+            fill-rule="evenodd" transform="matrix(1 0 0 1 5.0625 7.25586)" fill="rgb(135, 144, 141)" />
+          <path
+            d="M8.62793 0L7.91016 0.694336C8.41406 1.07812 8.82129 1.46191 9.14648 1.82227L7.29785 1.82227C7.27441 1.27148 7.24805 0.682617 7.24805 0.0585938L6.09668 0.0585938C6.09668 0.670898 6.09668 1.25977 6.12012 1.82227L1.17773 1.82227L1.17773 5.81836C1.14258 7.77539 0.744141 9.29883 0 10.3916L0.864258 11.1592C1.77832 9.81445 2.27051 8.03906 2.31738 5.81836L2.31738 5.74805L4.12793 5.74805C4.10449 6.99609 4.06934 7.78711 3.99609 8.09766C3.92578 8.36426 3.79395 8.49609 3.57715 8.50781C3.24023 8.50781 2.84473 8.48145 2.36426 8.45801L2.71289 9.49219C3.08496 9.52734 3.42188 9.55078 3.70898 9.55078C4.33301 9.53906 4.74023 9.28711 4.93359 8.7832C5.12402 8.20605 5.23242 6.83789 5.25879 4.66699L2.31738 4.66699L2.31738 2.91504L6.18164 2.91504C6.2666 4.37988 6.43359 5.58984 6.69727 6.5625C6.8291 7.06641 6.97266 7.53516 7.14258 7.96582C6.34863 8.9502 5.37598 9.69434 4.22461 10.21L4.87207 11.1709C5.92969 10.7021 6.86426 10.0195 7.66992 9.12012C7.8252 9.40723 7.99219 9.6709 8.18555 9.91113C8.7627 10.6201 9.31348 10.9775 9.84082 10.9775C10.418 10.9775 10.8604 10.1396 11.1621 8.48145L10.1279 7.93066C9.97266 9.10547 9.81738 9.69434 9.66211 9.69434C9.46875 9.69434 9.18164 9.41895 8.82129 8.8916C8.68945 8.68652 8.55762 8.44629 8.42578 8.15918C9.16992 7.07812 9.77051 5.75977 10.248 4.22168L9.20508 3.7793C8.86816 4.91895 8.44922 5.92676 7.94531 6.81445C7.88672 6.62402 7.8252 6.41895 7.77832 6.21387C7.57324 5.43457 7.42969 4.33008 7.34473 2.91504L10.9219 2.91504L10.9219 1.82227L9.48047 1.82227L10.0342 1.27148C9.65039 0.837891 9.18164 0.418945 8.62793 0Z"
+            fill-rule="nonzero" transform="matrix(1 0 0 1 31.337 5.9834)" fill="rgb(255, 255, 255)"
+            fill-opacity="0.9" />
+          <path
+            d="M8.612 -0.262851L7.60381 0.712416L7.78898 0.853444Q8.27351 1.22248 8.67844 1.62227L7.48958 1.62227Q7.44804 0.618145 7.44805 0.0585938L7.44805 -0.141406L5.89668 -0.141406L5.89668 0.0585938Q5.89668 1.06152 5.91303 1.62227L0.977734 1.62227L0.977734 5.81836Q0.926369 8.6759 -0.165311 10.279L-0.264284 10.4244L0.901675 11.4599L1.02966 11.2716Q1.81642 10.1142 2.18815 8.56168L2.56484 9.67909L2.69408 9.6913Q3.32357 9.75078 3.70898 9.75078Q4.78427 9.73062 5.12032 8.85485Q5.41892 7.95058 5.45877 4.66942L5.46123 4.46699L2.51738 4.46699L2.51738 3.11504L5.99346 3.11504Q6.12858 5.22907 6.50423 6.61483Q6.70064 7.36558 6.91405 7.92927Q5.7805 9.29403 4.14286 10.0274L3.92592 10.1246L4.79987 11.4217L4.95311 11.3537Q6.46302 10.6845 7.63111 9.45697Q7.82432 9.7813 8.02974 10.0365Q8.95858 11.1775 9.84082 11.1775Q10.3939 11.1775 10.7815 10.4448Q11.1269 9.79192 11.3589 8.51725L11.385 8.37357L9.96744 7.61859L9.92965 7.90446Q9.81481 8.77335 9.70164 9.202Q9.65289 9.38665 9.60835 9.47751Q9.54532 9.44441 9.44251 9.34615Q9.24596 9.15827 8.98802 8.78111Q8.81521 8.51191 8.65522 8.17747Q9.72198 6.59059 10.4391 4.28098L10.4927 4.1082L9.07683 3.50765L9.01328 3.7226Q8.59557 5.13558 8.00236 6.28841Q7.98581 6.22407 7.97329 6.1693Q7.68681 5.08025 7.55769 3.11504L11.1219 3.11504L11.1219 1.62227L9.96513 1.62227L10.309 1.28021L10.1839 1.13893Q9.61467 0.495787 8.7486 -0.159492L8.612 -0.262851ZM9.76406 1.82227L9.48047 1.82227L10.0342 1.27148C9.65039 0.837891 9.18164 0.418945 8.62793 0L7.91016 0.694336C7.96443 0.735675 8.01759 0.777014 8.06964 0.818323C8.41242 1.09036 8.70735 1.36113 8.95966 1.62227C9.02474 1.68962 9.08699 1.75634 9.14648 1.82227L7.29785 1.82227C7.27441 1.27148 7.24805 0.682617 7.24805 0.0585938L6.09668 0.0585938C6.09668 0.125542 6.09668 0.19221 6.09671 0.258594C6.09693 0.72779 6.09867 1.1828 6.11277 1.62227C6.11492 1.6893 6.11735 1.75596 6.12012 1.82227L1.17773 1.82227L1.17773 5.81836C1.14258 7.77539 0.744141 9.29883 0 10.3916L0.864258 11.1592C0.90201 11.1036 0.939043 11.0474 0.975354 10.9904C1.81822 9.66704 2.27244 7.94734 2.31738 5.81836L2.31738 5.74805L4.12793 5.74805C4.12665 5.81607 4.12534 5.88274 4.12399 5.94805C4.10055 7.0809 4.06534 7.80404 3.99609 8.09766C3.92578 8.36426 3.79395 8.49609 3.57715 8.50781C3.2918 8.50781 2.96441 8.4889 2.57898 8.46887C2.50933 8.46525 2.43779 8.46159 2.36426 8.45801L2.71289 9.49219C3.08496 9.52734 3.42188 9.55078 3.70898 9.55078C4.33301 9.53906 4.74023 9.28711 4.93359 8.7832C5.11811 8.22398 5.22561 6.92213 5.25609 4.86699C5.25707 4.8011 5.25797 4.73443 5.25879 4.66699L2.31738 4.66699L2.31738 2.91504L6.18164 2.91504C6.2666 4.37988 6.43359 5.58984 6.69727 6.5625C6.8291 7.06641 6.97266 7.53516 7.14258 7.96582C6.39125 8.89735 5.47989 9.61375 4.40849 10.1249C4.34771 10.1539 4.28642 10.1823 4.22461 10.21L4.87207 11.1709C5.86779 10.7296 6.75444 10.0987 7.52713 9.27582C7.57517 9.22466 7.62277 9.17276 7.66992 9.12012C7.70372 9.18261 7.73807 9.244 7.77313 9.30427C7.89914 9.5209 8.03428 9.72319 8.18555 9.91113C8.7627 10.6201 9.31348 10.9775 9.84082 10.9775C10.418 10.9775 10.8604 10.1396 11.1621 8.48145L10.1279 7.93066C10.1183 8.00332 10.1087 8.07374 10.0991 8.14192C9.95345 9.17606 9.80778 9.69434 9.66211 9.69434C9.46875 9.69434 9.18164 9.41895 8.82129 8.8916C8.68945 8.68652 8.55762 8.44629 8.42578 8.15918C9.16992 7.07812 9.77051 5.75977 10.248 4.22168L9.20508 3.7793C9.18597 3.84392 9.1666 3.90812 9.14697 3.9719C8.85182 4.93073 8.49692 5.79423 8.08048 6.56966C8.03612 6.65226 7.99107 6.73385 7.94531 6.81445C7.91868 6.7279 7.89144 6.63832 7.86525 6.54709C7.83382 6.4376 7.80389 6.32573 7.77832 6.21387C7.58301 5.47167 7.4435 4.43451 7.35726 3.11504C7.35295 3.04908 7.34877 2.98241 7.34473 2.91504L10.9219 2.91504L10.9219 1.82227L9.76406 1.82227ZM3.57117 8.30781Q3.65419 8.30209 3.70127 8.25576Q3.76323 8.19479 3.80203 8.04922Q3.88707 7.68318 3.92389 5.94805L2.51421 5.94805Q2.47849 7.1886 2.25724 8.25255L2.374 8.25825Q2.49032 8.26392 2.70746 8.27532Q3.31927 8.30743 3.57117 8.30781Z"
+            fill-rule="evenodd" transform="matrix(1 0 0 1 31.337 5.9834)" fill="rgb(135, 144, 141)" />
+          <path
+            d="M2.55469 3.12012L5.19434 3.12012L5.19434 5.60449L1.76367 5.60449L1.76367 6.70898L5.19434 6.70898L5.19434 9.44531L0.310547 9.44531L0.310547 10.5732L10.9541 10.5732L10.9541 9.44531L6.33398 9.44531L6.33398 6.70898L9.94629 6.70898L9.94629 5.60449L6.33398 5.60449L6.33398 3.12012L10.1865 3.12012L10.1865 2.01562L6.33398 2.01562L6.33398 0L5.19434 0L5.19434 2.01562L2.96191 2.01562C3.10547 1.53516 3.2373 1.01953 3.35742 0.46875L2.19434 0.263672C1.81055 2.19727 1.07812 3.73242 0 4.87207L0.744141 5.82129C1.47363 5.10059 2.07422 4.20117 2.55469 3.12012Z"
+            fill-rule="nonzero" transform="matrix(1 0 0 1 19.3516 6.16211)" fill="rgb(255, 255, 255)"
+            fill-opacity="0.9" />
+          <path
+            d="M2.68385 3.32012Q1.95905 4.90217 0.884702 5.96356L0.725133 6.12121L-0.263731 4.85983L-0.145289 4.73462Q1.43447 3.06472 1.99816 0.224734L2.03628 0.0327171L3.59719 0.307942L3.55283 0.511365Q3.40276 1.19948 3.22836 1.81562L4.99434 1.81562L4.99434 -0.2L6.53398 -0.2L6.53398 1.81562L10.3865 1.81562L10.3865 3.32012L6.53398 3.32012L6.53398 5.40449L10.1463 5.40449L10.1463 6.90898L6.53398 6.90898L6.53398 9.24531L11.1541 9.24531L11.1541 10.7732L0.110547 10.7732L0.110547 9.24531L4.99434 9.24531L4.99434 6.90898L1.56367 6.90898L1.56367 5.40449L4.99434 5.40449L4.99434 3.32012L2.68385 3.32012ZM2.55469 3.12012L5.19434 3.12012L5.19434 5.60449L1.76367 5.60449L1.76367 6.70898L5.19434 6.70898L5.19434 9.44531L0.310547 9.44531L0.310547 10.5732L10.9541 10.5732L10.9541 9.44531L6.33398 9.44531L6.33398 6.70898L9.94629 6.70898L9.94629 5.60449L6.33398 5.60449L6.33398 3.12012L10.1865 3.12012L10.1865 2.01562L6.33398 2.01562L6.33398 0L5.19434 0L5.19434 2.01562L2.96191 2.01562Q2.99149 1.91663 3.02041 1.81562Q3.17691 1.26905 3.31398 0.664175Q3.33595 0.567202 3.35742 0.46875L2.19434 0.263672C1.81055 2.19727 1.07812 3.73242 0 4.87207L0.744141 5.82129C0.791851 5.77415 0.839009 5.72625 0.885619 5.67759C1.55168 4.98216 2.10564 4.13047 2.55469 3.12012Z"
+            fill-rule="evenodd" transform="matrix(1 0 0 1 19.3516 6.16211)" fill="rgb(135, 144, 141)" />
+        </g>
+      </svg>
+    </div> -->
+
+  </div>
+
+
+  <script>
+
+    function getIsMobile() {
+      const width = document.documentElement.clientWidth
+      const isMobile = /Android|webOS|iPhone|iPod|BlackBerry|iPad|Windows Phone|Mobile/i.test(navigator.userAgent) || width <= 768
+      return isMobile
+    }
+
+    // 打开飞象老师官网
+    function openFeixiangTeacher(event) {
+      const isMobile = getIsMobile()
+
+      // 判断是否为移动端浏览器
+      if (isMobile) {
+        // 移动端不跳转
+        return
+      }
+      window.open('https://www.feixianglaoshi.com', '_blank')
+    }
+
+
+    // ==================== 埋点相关代码 ====================
+
+    /**
+     * 页面停留时长统计
+     */
+    (function () {
+      let startTime = null
+      let totalTime = 0
+      let reportTimer = null // 防抖定时器
+
+      // 开始计时
+      function startTimer() {
+        if (!startTime) {
+          startTime = Date.now()
+          console.log('[埋点] 开始计时')
+        }
+      }
+
+      // 停止计时并累加时长
+      function stopTimer() {
+        if (startTime) {
+          totalTime += Date.now() - startTime
+          startTime = null
+          console.log('[埋点] 停止计时，累计时长:', Math.floor(totalTime / 1000), '秒')
+        }
+      }
+
+      // 检查页面是否真正可见
+      function isPageVisible() {
+        // 检查 document.hidden
+        if (document.hidden) {
+          return false
+        }
+
+        // 检查 document.visibilityState
+        if (document.visibilityState && document.visibilityState !== 'visible') {
+          return false
+        }
+
+        // 检查窗口是否有焦点
+        if (!document.hasFocus()) {
+          return false
+        }
+
+        return true
+      }
+
+      // 上报停留时长（带防抖）
+      function reportStayTime(eventType, immediate = false) {
+        stopTimer()
+
+        // 清除之前的定时器
+        if (reportTimer) {
+          clearTimeout(reportTimer)
+          reportTimer = null
+        }
+
+        // 如果是立即上报（如页面卸载），不使用防抖
+        if (immediate) {
+          doReport(eventType)
+          return
+        }
+
+        // 使用防抖，避免短时间内多次上报
+        // 100ms 内如果有多个事件触发，只上报最后一次
+        reportTimer = setTimeout(function () {
+          doReport(eventType)
+          reportTimer = null
+        }, 100)
+      }
+
+      // 实际执行上报
+      function doReport(eventType) {
+        if (window.frog && totalTime > 0) {
+          const serverData = window.__SERVER_DATA__ || {}
+          const chatId = serverData.watermarkChatId
+          window.frog.add({
+            url: '/time/HtmlPage/enter',
+            eventId: 42818,
+            customExtend: {
+              chat_id: chatId,
+              use_time: Math.floor(totalTime / 1000), // 转换为秒
+            },
+            duration: Math.floor(totalTime / 1000), // 转换为秒,
+            currentPage: 'HtmlPage',
+            eventAction: 'time',
+            eventName: 'enter'
+          })
+          console.log(`[埋点] 页面停留时长上报 (${eventType}):`, Math.floor(totalTime / 1000), '秒')
+
+          // 上报后重置累计时长，为下次统计做准备
+          totalTime = 0
+        }
+      }
+
+      // 清理函数：移除所有事件监听器
+      function cleanup() {
+        console.log('[埋点] 清理计时器资源')
+
+        // 清除防抖定时器
+        if (reportTimer) {
+          clearTimeout(reportTimer)
+          reportTimer = null
+        }
+
+        // 移除事件监听器
+        document.removeEventListener('visibilitychange', handleVisibilityChange)
+        window.removeEventListener('blur', handleBlur)
+        window.removeEventListener('focus', handleFocus)
+        window.removeEventListener('beforeunload', handleBeforeUnload)
+        window.removeEventListener('pagehide', handlePageHide)
+
+        // 重置变量
+        startTime = null
+        totalTime = 0
+      }
+
+      // 事件处理函数（需要命名以便移除）
+      function handleVisibilityChange() {
+        if (document.hidden) {
+          // 页面不可见，停止计时并上报
+          console.log('[埋点] visibilitychange - 页面隐藏')
+          reportStayTime('visibilitychange')
+        } else {
+          // 页面可见，开始新的计时
+          console.log('[埋点] visibilitychange - 页面显示，开始新的计时')
+          startTimer()
+        }
+      }
+
+      function handleBlur() {
+        // 窗口失去焦点，停止计时并上报
+        console.log('[埋点] blur - 窗口失去焦点')
+        reportStayTime('blur')
+      }
+
+      function handleFocus() {
+        // 窗口获得焦点，开始新的计时
+        console.log('[埋点] focus - 窗口获得焦点，开始新的计时')
+        startTimer()
+      }
+
+      function handleBeforeUnload() {
+        // 页面卸载前立即上报（不使用防抖）
+        console.log('[埋点] beforeunload - 页面即将卸载')
+        reportStayTime('beforeunload', true)
+        cleanup()
+      }
+
+      function handlePageHide() {
+        // 页面隐藏时立即上报（iOS Safari 更可靠，不使用防抖）
+        console.log('[埋点] pagehide - 页面隐藏')
+        reportStayTime('pagehide', true)
+      }
+
+      function handleDOMContentLoaded() {
+        if (isPageVisible()) {
+          startTimer()
+        }
+      }
+
+      // 监听页面可见性变化
+      document.addEventListener('visibilitychange', handleVisibilityChange)
+
+      // 监听窗口失去/获得焦点
+      window.addEventListener('blur', handleBlur)
+      window.addEventListener('focus', handleFocus)
+
+      // 页面加载完成后开始计时
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', handleDOMContentLoaded)
+      } else {
+        if (isPageVisible()) {
+          startTimer()
+        }
+      }
+
+      // 页面卸载时上报
+      window.addEventListener('beforeunload', handleBeforeUnload)
+
+      // 兼容性：监听 pagehide 事件（iOS Safari 更可靠）
+      window.addEventListener('pagehide', handlePageHide)
+    })()
+
+    //     /**
+    //      * 点击 HTML 任何部分的埋点
+    //      */
+    //     function trackHtmlClick(event) {
+    //       // 避免重复上报（如果点击的是 logo 或按钮，会有专门的埋点）
+    //       const target = event.target
+    //       const isLogo = target.closest('.watermark-overlay')
+    //       const isButton = target.closest('.jump-button')
+
+    //       // 如果点击的是 logo 或按钮，不在这里上报
+    //       if (isLogo || isButton) {
+    //         return
+    //       }
+
+    //       if (window.frog) {
+    //         const serverData = window.__SERVER_DATA__ || {}
+    //         const chatId = serverData.watermarkChatId
+    // console.log('trackHtmlClick', chatId)
+    //         window.frog.add({
+    //           url: '/click/UserTagPage/html',
+    //           eventId: 50004,
+    //           customExtend: {
+    //             chat_id: chatId,
+    //             click_target: target.tagName.toLowerCase(),
+    //             page_name: 'iframe_wrapper'
+    //           },
+    //           currentPage: 'IframeWrapperPage',
+    //           eventAction: 'click',
+    //           eventName: 'clickHtml'
+    //         })
+    //       }
+    //     }
+
+    /**
+     * 点击飞象老师 Logo 的埋点
+     */
+    function trackLogoClick(event) {
+      // 阻止事件冒泡，避免触发 HTML 点击埋点
+      event.stopPropagation()
+
+      if (window.frog) {
+        const serverData = window.__SERVER_DATA__ || {}
+        const chatId = serverData.watermarkChatId
+        console.log('trackHtmlClick', chatId)
+
+        window.frog.add({
+          url: '/click/HtmlPage/logo',
+          eventId: 42816,
+          customExtend: {
+            chat_id: chatId,
+          },
+          currentPage: 'HtmlPage',
+          eventAction: 'click',
+          eventName: 'logo'
+        })
+
+        console.log('[埋点] 点击飞象老师 Logo')
+      }
+    }
+
+    /**
+     * 点击立即体验的埋点
+     */
+    function trackStartButtonClick(event) {
+      // 阻止事件冒泡，避免触发 HTML 点击埋点
+      event.stopPropagation()
+
+      if (window.frog) {
+        const serverData = window.__SERVER_DATA__ || {}
+        const chatId = serverData.watermarkChatId
+        console.log('trackHtmlClick', chatId)
+        window.frog.add({
+          url: '/click/HtmlPage/start',
+          eventId: 42817,
+          customExtend: {
+            chat_id: chatId
+          },
+          currentPage: 'HtmlPage',
+          eventAction: 'click',
+          eventName: 'start'
+        })
+        console.log('[埋点] 点击立即体验')
+      }
+    }
+
+    // 绑定点击事件
+    document.addEventListener('DOMContentLoaded', function () {
+      // 绑定 Logo 点击埋点和跳转功能
+      const logoElement = document.querySelector('.left-watermark-content')
+      if (logoElement) {
+        logoElement.addEventListener('click', function (event) {
+          trackLogoClick(event)
+          openFeixiangTeacher(event)
+        })
+      }
+
+      // 绑定立即体验按钮点击埋点和跳转功能
+      const startButton = document.querySelector('.jump-button')
+      if (startButton) {
+        startButton.addEventListener('click', function (event) {
+          trackStartButtonClick(event)
+          openFeixiangTeacher(event)
+        })
+      }
+
+      // 绑定水印覆盖层点击（整体区域）
+      const watermarkOverlay = document.querySelector('.watermark-overlay')
+      if (watermarkOverlay) {
+        watermarkOverlay.addEventListener('click', function (event) {
+          // 如果点击的不是 logo 或按钮，则触发跳转
+          const target = event.target
+          const isLogo = target.closest('.left-watermark-content')
+          const isButton = target.closest('.jump-button')
+
+          if (!isLogo && !isButton) {
+            openFeixiangTeacher(event)
+          }
+        })
+      }
+    })
+
+    // ==================== 原有功能代码 ====================
+
+    function adjustRem() {
+      const pcBaseWidth = 375 // 设计稿
+      const width = document.documentElement.clientWidth
+      document.documentElement.style.fontSize = `${(width / pcBaseWidth * 100).toFixed(2)}px`
+    }
+
+
+    // 移动端检测和按钮隐藏逻辑
+    function checkAndHideButtonOnMobile() {
+      const isMobile = getIsMobile()
+      if (isMobile) {
+        adjustRem()
+      }
+      const jumpButton = document.querySelector('.right-watermark-content .jump-button');
+      const iframeContainer = document.querySelector('.iframe-container');
+
+      if (isMobile && jumpButton) {
+        jumpButton.style.display = 'none';
+      } else {
+        jumpButton.style.display = 'flex'
+      }
+
+      // 移动端时给iframe-container添加类名，否则移除类名
+      if (iframeContainer) {
+        if (isMobile) {
+          iframeContainer.classList.add('mobile');
+        } else {
+          iframeContainer.classList.remove('mobile');
+        }
+      }
+    }
+
+
+    function handleResize() {
+      // 响应式处理：重新检测移动端并处理按钮显示/隐藏
+      checkAndHideButtonOnMobile();
+
+      // 在窗口大小变化时，重新应用移动端相关的逻辑
+      const isMobile = getIsMobile()
+      const watermarkOverlay = document.querySelector('.watermark-overlay');
+      const iframeContainer = document.querySelector('.iframe-container');
+
+      // 根据当前设备类型调整水印覆盖层的点击行为
+      if (watermarkOverlay) {
+        if (isMobile) {
+          // 移动端：移除点击事件或设置为空函数
+          watermarkOverlay.onclick = function () {
+            // 移动端不执行跳转
+            return;
+          };
+        } else {
+          // 桌面端：恢复正常的点击跳转功能
+          watermarkOverlay.onclick = openFeixiangTeacher;
+        }
+      }
+
+      // 确保在resize时也能正确添加或移除mobile类
+      if (iframeContainer) {
+        if (isMobile) {
+          iframeContainer.classList.add('mobile');
+        } else {
+          iframeContainer.classList.remove('mobile');
+        }
+      }
+    }
+
+    // 防止iframe内容溢出
+    window.addEventListener('resize', handleResize);
+
+    // 页面加载完成后执行移动端检测
+    document.addEventListener('DOMContentLoaded', checkAndHideButtonOnMobile);
+
+    // 清理所有事件绑定的函数
+    function clearAllEvents() {
+      // 清除 resize 事件监听器
+      window.removeEventListener('resize', handleResize);
+
+      // 清除 DOMContentLoaded 事件监听器
+      document.removeEventListener('DOMContentLoaded', checkAndHideButtonOnMobile);
+    }
+
+    // 页面卸载时自动清理事件（可选）
+    window.addEventListener('beforeunload', clearAllEvents);
+
+  </script>
+</body>
+
+</html>

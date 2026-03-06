@@ -1,0 +1,33 @@
+# Secrets
+.env
+.env.*
+
+# Databases (Java JDK, Neo4j, PostgreSQL installations)
+databases/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Data (large files, generated content)
+data/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
